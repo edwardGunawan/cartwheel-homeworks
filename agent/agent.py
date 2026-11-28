@@ -406,15 +406,7 @@ def search_products(
     max_price_usd: float | None = None,
     limit: int = 5,
 ) -> dict[str, Any]:
-    """Search the product catalog for listed prices and product details.
-
-    `store` accepts a store name or slug, not the numeric session store id.
-    For a merchant's "our product" question, search without `store` when only
-    that id is known, then match the returned `store_id` before answering.
-    Use `limit=25` if a broader search is needed. To check whether a listed
-    price is under a ceiling, omit `max_price_usd` so an above-ceiling product
-    is still returned and can be compared with the requested amount.
-    """
+    """Search the product catalog, optionally within one store or under a price."""
     ctx = wrapper.context
     try:
         result = hw_tools.search_products(
