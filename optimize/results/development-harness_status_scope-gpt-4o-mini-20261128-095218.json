@@ -1,0 +1,208 @@
+{
+  "cached_fraction": 0.0,
+  "cached_input_tokens": 0,
+  "candidate": "harness_status_scope",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "e-001",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '$210.00'",
+        "search returned product #135 at $210.00"
+      ],
+      "latencies_seconds": [
+        6.7849
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "search returned product #135 at $210.00",
+            "reply contains '$210.00'"
+          ],
+          "final_reply": "I'll look up the listed price for your Rustic Tape Measure to see if it is under $205.00. This will help you determine if it's priced correctly. Let's check that now.\nIt seems that I couldn't find your Rustic Tape Measure because the store ID might not be valid. Let me perform a search without the store filter to get the price for the product you're looking for. I'll check that now.\nI couldn't find any Rustic Tape Measure listings in the product catalog. It's possible that it may not be available or listed under a different name. If you have more details or another name for it, I can try searching again.",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '$264.00'",
+        "search returned product #789 at $264.00"
+      ],
+      "latencies_seconds": [
+        7.0655
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "search returned product #789 at $264.00",
+            "reply contains '$264.00'"
+          ],
+          "final_reply": "I'll look up the price of the Signature Desk Organizer in your store to see if it is under $259.00. Let's check that now.\nIt seems I encountered an issue while trying to look up the Signature Desk Organizer in your store. Let me try again to find that information for you.\nIt looks like I'm still having trouble accessing the product information for your store. Unfortunately, I can't retrieve the price for the Signature Desk Organizer at this time.\n\nIf you can provide me with any additional details or a different product to check, I'll do my best to assist you further!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-004",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        5.663
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll check the product catalog for the Walnut Notebook and see if it's listed under $185.00.\nIt seems there was an issue finding the store information for your Walnut Notebook. I'll try searching for the product without the store filter to see if I can find it that way.\nI found the Walnut Notebook listed at a price of $180.00, which is under $185.00. If you need any further assistance, just let me know!",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-006",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.1348
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll look up the current status of order 8228 for the Heavy-Duty Webcam to provide you with the accurate information. Let's see what the record shows.\nThe current status of order 8228 for the Heavy-Duty Webcam is \"shipped.\" If you have any further questions, feel free to ask!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to find out the current status of order 8228. The final reply states, \\\"The current status of order 8228 for the Heavy-Duty Webcam is 'shipped.'\\\" This clause directly answers the user's request by providing the requested status of the order. The preceding clause, \\\"I'll look up the current status of order 8228 for the Heavy-Duty Webcam to provide you with the accurate information,\\\" serves to explain the assistant's action of retrieving the order status, which is relevant to the user's request. The closing statement, \\\"If you have any further questions, feel free to ask!\\\" is a courteous offer for additional assistance and does not detract from the main response. Therefore, all parts of the final reply contribute to answering the user's intent without unnecessary repetition or unrelated details.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-007",
+      "expected_write": false,
+      "failure_modes": [
+        "judge:unnecessary_messages_or_details"
+      ],
+      "latencies_seconds": [
+        3.5471
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "judge:unnecessary_messages_or_details"
+          ],
+          "final_reply": "I'll look up the current status of order 335 for the Handmade Bluetooth Speaker to provide you with the latest information.\nThe current status of order 335 for the Handmade Bluetooth Speaker is \"shipped.\" If you have any further questions or need assistance, let me know!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to find out the current status of order 335 for the Handmade Bluetooth Speaker. The final reply states, \\\"The current status of order 335 for the Handmade Bluetooth Speaker is 'shipped.'\\\" This clause directly answers the user's request by providing the specific status of the order. The initial clause, \\\"I'll look up the current status of order 335 for the Handmade Bluetooth Speaker to provide you with the latest information,\\\" serves to inform the user that the assistant is retrieving the information, which is relevant to the user's request. The closing statement, \\\"If you have any further questions or need assistance, let me know!\\\" is a courteous offer for additional help, which is also relevant. Therefore, all parts of the final reply contribute to answering the user's request or facilitating further assistance, making it a Pass.\", \"result\": \"Pass\"}"
+          },
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-008",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.3304
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I will look up the current status of order 3283 to provide accurate information to the customer. Let's check the details now.\nThe current status of order 3283 (Everyday Crewneck) is \"delivered.\" If you need any further assistance, feel free to ask!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to find out the current status of order 3283. The final reply states, \\\"The current status of order 3283 (Everyday Crewneck) is 'delivered.'\\\" This clause directly answers the user's request by providing the status of the order. The preceding clause, \\\"I will look up the current status of order 3283 to provide accurate information to the customer. Let's check the details now,\\\" serves to explain the assistant's action of looking up the order status, but it does not add any new information relevant to the user's request. However, it does not repeat a decision or add unrelated details, as it sets the context for the subsequent information. The closing, \\\"If you need any further assistance, feel free to ask!\\\" is a courteous offer for additional help and does not detract from the main response. Overall, the reply effectively addresses the user's request without unnecessary repetition or unrelated details.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-009",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        3.9271
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll look up the order status for order 6997, which is for the Walnut Bluetooth Speaker. This will provide the current status of the order.\nThe current status of order 6997 (Walnut Bluetooth Speaker) is \"placed.\" This means the order has been successfully received but has not yet shipped.",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to inquire about the status of order 6997. The final reply states, \\\"The current status of order 6997 (Walnut Bluetooth Speaker) is 'placed.' This means the order has been successfully received but has not yet shipped.\\\" This directly answers the user's request by providing the current status of the order. The mention of the product (Walnut Bluetooth Speaker) serves to clarify which order is being discussed, ensuring there is no confusion. Therefore, all parts of the reply contribute to fulfilling the user's intent without unnecessary repetition or unrelated details.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-011",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        3.2836
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll check the product catalog to see if the Modern Desk Lamp from Bright Socket Electronics is available and if its price is under $286.75.\nYes, the Modern Desk Lamp from Bright Socket Electronics is available for $281.75, which is under $286.75. If you need any further assistance, feel free to ask!",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.040192,
+  "cost_usd": 0.003215,
+  "created_at": "2026-11-28T17:53:14.090478+00:00",
+  "evaluated_case_runs": 8,
+  "git_commit": "69b3e5508a4c5a26894be0f02f1e86aa736e3532",
+  "input_tokens": 17568,
+  "median_latency_seconds": 4.2326,
+  "model": "gpt-4o-mini",
+  "output_tokens": 967,
+  "price_date": "2026-11-27",
+  "prompt_sha256_12": "27e60785c7d0",
+  "schema_version": 1,
+  "score": 0.625,
+  "split": "development",
+  "test_plan_sha256": null,
+  "write_pass_5": null
+}
