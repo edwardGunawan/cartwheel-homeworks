@@ -1,0 +1,18 @@
+{
+  "comparison_models": [
+    "gpt-4.1-mini",
+    "gpt-5-mini",
+    "gpt-4o-mini"
+  ],
+  "created_at": "2026-11-28T00:17:44.839115+00:00",
+  "development_model": "gpt-4o-mini",
+  "development_result": "/Users/edwardhuang/Workpsace/Evals/cartwheel-homeworks/optimize/results/latest-development.json",
+  "development_score": 0.5,
+  "git_commit": "cb90ccd46e62b2b3ccff6e543a3aaafaf65f6492",
+  "grader_sha256": "6133d971fa7a5d7d4bf284ba34a15eee0ba8695e033a167f43a5d9dd7c228ef9",
+  "kind": "starting",
+  "model_selection_sha256": "ec32725112f1329e2e7188d864d320f4af6f5abcecf30dca76c43d474c50872e",
+  "prompt_sha256_12": "27e60785c7d0",
+  "split_membership_sha256": "c45e7e3a4f00bbd934143bebe8caaadcb030b8f91874a3a3487f7524a337bfd6",
+  "write_pass_5": null
+}
