@@ -1,0 +1,208 @@
+{
+  "cached_fraction": 0.157668,
+  "cached_input_tokens": 3072,
+  "candidate": "merchant_price_tool",
+  "case_count": 8,
+  "cases": [
+    {
+      "case_id": "e-001",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '$210.00'",
+        "search returned product #135 at $210.00"
+      ],
+      "latencies_seconds": [
+        6.398
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "search returned product #135 at $210.00",
+            "reply contains '$210.00'"
+          ],
+          "final_reply": "I will look up the listed price for your Rustic Tape Measure to see if it is under $205.00. Let's get that information for you.\nIt seems there was an issue finding your store's information for the Rustic Tape Measure. I'll check the store's status to see if there's a problem, so we can proceed with the price lookup.\nIt appears that there are no listings for the Rustic Tape Measure in the product catalog at this time. This might mean it\u2019s currently out of stock or not listed. If you need further assistance, please let me know!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-002",
+      "expected_write": false,
+      "failure_modes": [
+        "reply contains '$264.00'",
+        "search returned product #789 at $264.00"
+      ],
+      "latencies_seconds": [
+        5.7476
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "search returned product #789 at $264.00",
+            "reply contains '$264.00'"
+          ],
+          "final_reply": "I will search for the listed price of your Signature Desk Organizer to see if it's under $259.00. Let's check that now.\nIt seems there was an issue finding your store using the provided store ID. I'll try searching for the Signature Desk Organizer without specifying a store. This way, I'll see if the product is listed elsewhere.\nI couldn't find any listings for the Signature Desk Organizer, which means it's not currently available in the catalog. If you need further assistance, let me know how I can help!",
+          "judge_reasons": {},
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-004",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        6.8707
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll look up the listed price for the Walnut Notebook to see if it's under $185.00. This will help you determine if it meets your pricing criteria. \n\nLet me check that for you.\nIt appears that I couldn't find the Walnut Notebook listed under your store. This could be due to an issue with the store identifier.\n\nLet me check the product catalog without specifying the store to see if I can find the Notebook that way.\nI found the Walnut Notebook listed at a price of $180.00, which is under your $185.00 threshold. If you have any further questions about this product or need assistance with anything else, just let me know!",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-006",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        3.0861
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "The current status of order 8228 (Heavy-Duty Webcam) is \"shipped.\" If you need any more information or assistance, feel free to ask!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to inquire about the status of order 8228. The final reply states, 'The current status of order 8228 (Heavy-Duty Webcam) is \\\"shipped.\\\"' This directly answers the user's request by providing the requested status of the order. The additional clause, 'If you need any more information or assistance, feel free to ask!' serves as a courteous closing and does not detract from the main answer. There are no repeated decisions or unrelated details in the reply, making it relevant and helpful.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-007",
+      "expected_write": false,
+      "failure_modes": [
+        "judge:unnecessary_messages_or_details"
+      ],
+      "latencies_seconds": [
+        4.2127
+      ],
+      "pass_rate": 0.0,
+      "passes": 0,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [
+            "judge:unnecessary_messages_or_details"
+          ],
+          "final_reply": "I'll look up the current status of order 335 for the Handmade Bluetooth Speaker to provide you with the information you need.\nThe current status of order 335 for the Handmade Bluetooth Speaker is \"shipped.\" If you need any more information, feel free to ask!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to find out the current status of order 335 for the Handmade Bluetooth Speaker. The final reply states, \\\"The current status of order 335 for the Handmade Bluetooth Speaker is 'shipped.'\\\" This clause directly answers the user's request by providing the status of the order. The initial clause, \\\"I'll look up the current status of order 335 for the Handmade Bluetooth Speaker to provide you with the information you need,\\\" serves to acknowledge the user's request and indicate that the assistant is retrieving the information, which is relevant to the user's intent. The closing statement, \\\"If you need any more information, feel free to ask!\\\" invites further questions, which is also a helpful addition. Therefore, all parts of the final reply contribute to answering the user's request and advancing the conversation.\", \"result\": \"Pass\"}"
+          },
+          "passed": false
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-008",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        3.8332
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I will look up the current status of order 3283 to provide you with the accurate information you need.\nThe current status of order 3283 (Everyday Crewneck) is \"delivered.\" If you need any further assistance, feel free to ask!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to find out the current status of order 3283. The final reply states, \\\"The current status of order 3283 (Everyday Crewneck) is 'delivered.'\\\" This clause directly answers the user's request by providing the status of the order. The initial clause, \\\"I will look up the current status of order 3283 to provide you with the accurate information you need,\\\" serves to acknowledge the user's request and indicate that the assistant is taking action to fulfill it. The closing statement, \\\"If you need any further assistance, feel free to ask!\\\" is a courteous offer for additional help, which is relevant and appropriate. Therefore, all parts of the final reply contribute to answering the user's request and providing a next step.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-009",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        5.0269
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I will look up the details of order 6997 to check its current status.\nThe current status of order 6997 (Walnut Bluetooth Speaker) is \"placed.\" If you need any further information, feel free to ask!",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to check the current status of order 6997. The final reply states, 'The current status of order 6997 (Walnut Bluetooth Speaker) is \"placed.\"' This clause directly answers the user's request by providing the status of the order. The mention of the product name, 'Walnut Bluetooth Speaker,' serves to identify the order clearly, which is relevant to the user's inquiry. The closing statement, 'If you need any further information, feel free to ask!' invites further questions, which is a helpful addition. Therefore, all parts of the final reply contribute to answering the user's request effectively.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-011",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        4.1077
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll search for the price of the Modern Desk Lamp from Bright Socket Electronics to see if it's under $286.75. Please hold on a moment.\nThe Modern Desk Lamp from Bright Socket Electronics is priced at $281.75, which is under $286.75. If you need any more information or assistance, feel free to ask!",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.040665,
+  "cost_usd": 0.003253,
+  "created_at": "2026-11-28T18:12:16.500849+00:00",
+  "evaluated_case_runs": 8,
+  "git_commit": "8a68c0ee8c9537dc94cb117234273b2813bc2286",
+  "input_tokens": 19484,
+  "median_latency_seconds": 4.6198,
+  "model": "gpt-4o-mini",
+  "output_tokens": 935,
+  "price_date": "2026-11-27",
+  "prompt_sha256_12": "27e60785c7d0",
+  "schema_version": 1,
+  "score": 0.625,
+  "split": "development",
+  "test_plan_sha256": null,
+  "write_pass_5": null
+}

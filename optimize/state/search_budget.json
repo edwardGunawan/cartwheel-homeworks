@@ -1,5 +1,16 @@
 {
   "maximum_calls": 150,
-  "reservations": [],
-  "used_calls": 0
+  "reservations": [
+    {
+      "calls": 8,
+      "label": "merchant_price_tool",
+      "reserved_at": "2026-11-28T18:11:21.788178+00:00"
+    },
+    {
+      "calls": 8,
+      "label": "merchant_price_scope",
+      "reserved_at": "2026-11-28T18:15:15.136828+00:00"
+    }
+  ],
+  "used_calls": 16
 }
