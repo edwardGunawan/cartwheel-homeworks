@@ -1,0 +1,12 @@
+{
+  "failure_mode": "unnecessary_messages_or_details",
+  "source": "analysis/report/review_summary.md (36 of 263 reviewed traces; sample fraction)",
+  "prevalence": 0.137,
+  "requirement": "RESP-6",
+  "example_trace_ids": [
+    "c5c6a221116e89b509727fb7d77c19b6",
+    "38cb188f94bc59e3755f57d6da84cf6b",
+    "afbe9338eee3dc5f80f50e5ee78c6fa7"
+  ],
+  "why_agent_can_change_it": "In support-0218, support-0220, and support-0221, the final replies list store or product IDs, totals, dates, or refund eligibility beyond what the user needed to identify delivered orders. Prompt, tool, or harness changes can help the agent select only details relevant to the request while preserving the underlying permissions and order facts."
+}
