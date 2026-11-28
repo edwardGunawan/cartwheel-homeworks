@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any
 
 from agents import Agent, ModelSettings, RunContextWrapper, function_tool
@@ -98,6 +99,17 @@ def render_system_prompt(ctx: AuthContext, template: str | None = None) -> str:
 def prompt_version(template: str | None = None) -> str:
     """Hash the system prompt template before injecting user context."""
     return hashlib.sha256((template or SYSTEM_PROMPT_TEMPLATE).encode()).hexdigest()[:12]
+
+
+def _status_only_request(message: str) -> bool:
+    """Identify order-status requests with no separate information request."""
+    return bool(re.search(r"\bstatus\b", message, re.IGNORECASE)) and not bool(
+        re.search(
+            r"\b(refund|return|cancel|price|amount|total|date|when|tracking|address|policy|eligible|eligibility|quantity)\b",
+            message,
+            re.IGNORECASE,
+        )
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -514,10 +526,29 @@ def build_agent(
     """
     resolved = resolve_model(model)
     configure_model_tracing(openai_model=isinstance(resolved, str))
+
+    def instructions_for_turn(
+        run_context: RunContextWrapper[AuthContext], _agent: Agent[AuthContext]
+    ) -> str:
+        instructions = render_system_prompt(run_context.context, prompt_template)
+        for item in reversed(run_context.turn_input):
+            if isinstance(item, dict) and item.get("role") == "user":
+                message = item.get("content")
+                if isinstance(message, str) and _status_only_request(message):
+                    instructions += (
+                        "\n## Current request scope\n"
+                        "The user asked only for an order's current status. After an "
+                        "authorized lookup, give the order identifier and status. "
+                        "Omit unrequested dates, amounts, refund eligibility, and "
+                        "other order details from the final answer.\n"
+                    )
+                break
+        return instructions
+
     if not defenses:
         return Agent[AuthContext](
             name="cartwheel-support",
-            instructions=render_system_prompt(ctx, prompt_template),
+            instructions=instructions_for_turn,
             tools=TOOLS_BY_ROLE[ctx.role],
             model=resolved,
             model_settings=model_settings_for(resolved),
@@ -528,7 +559,7 @@ def build_agent(
 
     return Agent[AuthContext](
         name="cartwheel-support",
-        instructions=render_system_prompt(ctx, prompt_template),
+        instructions=instructions_for_turn,
         tools=_tools_with_defenses(ctx.role),
         model=resolved,
         model_settings=model_settings_for(resolved),
