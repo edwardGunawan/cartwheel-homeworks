@@ -351,12 +351,7 @@ def search_help_center(
 
 @function_tool
 def get_order(wrapper: RunContextWrapper[AuthContext], order_id: int) -> dict[str, Any]:
-    """Look up one order by id, including its refund eligibility.
-
-    For a status-only question, answer with the status and only identifiers
-    needed to distinguish orders. Omit unrequested dates, amounts, and refund
-    eligibility from the final reply.
-    """
+    """Look up one order by id, including its refund eligibility."""
     return _call(wrapper, get_order_logic, order_id)
 
 
