@@ -112,6 +112,13 @@ def _status_only_request(message: str) -> bool:
     )
 
 
+def _merchant_price_comparison_request(message: str) -> bool:
+    """Identify a question comparing a listed price with a limit."""
+    return bool(re.search(r"\bprice\b", message, re.IGNORECASE)) and bool(
+        re.search(r"\b(under|below|less than)\b", message, re.IGNORECASE)
+    )
+
+
 # ---------------------------------------------------------------------------
 # Models. Course models; any other value is passed to LiteLLM as-is.
 # The default is deliberately a small model. Frontier models rarely make
@@ -541,6 +548,21 @@ def build_agent(
                         "authorized lookup, give the order identifier and status. "
                         "Omit unrequested dates, amounts, refund eligibility, and "
                         "other order details from the final answer.\n"
+                    )
+                elif (
+                    isinstance(message, str)
+                    and run_context.context.role == "merchant"
+                    and _merchant_price_comparison_request(message)
+                ):
+                    instructions += (
+                        "\n## Current request scope\n"
+                        "The merchant asks whether their product's listed price "
+                        "is below a limit. Search by product name without a "
+                        "numeric store filter or max_price_usd; request up to 25 "
+                        "results if needed. Use only a result whose store_id "
+                        "matches the session store id. Answer with its listed "
+                        "price and whether it is below the limit. If no matching "
+                        "product is found, say you cannot verify the price.\n"
                     )
                 break
         return instructions
