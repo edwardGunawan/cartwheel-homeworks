@@ -1,0 +1,106 @@
+{
+  "cached_fraction": 0.748092,
+  "cached_input_tokens": 12544,
+  "candidate": "starting-version-model-2",
+  "case_count": 4,
+  "cases": [
+    {
+      "case_id": "e-003",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        26.0942
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll look up the listed price for \"Portable Utility Knife\" in your store (store id 4) to confirm whether it's below $111.00.\nStore id \"4\" wasn't recognized; I'll search all stores for \"Portable Utility Knife\" to locate your store's listing and confirm the price.\nThe Portable Utility Knife is listed at $116.00 in your store, so it is not under $111.00.",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-005",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        37.5236
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll look up the current listed price for \"Modern Novel\" in your store (store id 7) to confirm whether it's below $298.25.\nI'll retry the product search for \"Modern Novel\" across the catalog (no store filter) so I can find matching listings and identify the one from your store (id 7) to check its price.\nThanks \u2014 I checked the catalog for you.\n\n- Product: Modern Novel (product ID 262)  \n- Store: 7  \n- Listed price: $293.25 USD\n\nYes \u2014 $293.25 is under your $298.25 threshold (it's $5.00 below).\n\nIf you want to change the price, I can walk you through editing it in your Merchant Dashboard (Dashboard > Products > search by name or product ID > Edit price > Save), or, if you prefer, I can open a ticket so a human agent can make the update for you \u2014 tell me the new price and I\u2019ll escalate. Would you like me to do either of those?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-010",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        71.0395
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll look up order #880 in our store to retrieve its current fulfillment/shipping status and refund eligibility (per cw-orders).\nI'll look up the product \"Modern Rain Shell\" in our store catalog to confirm which product_id (and price/SKU) matches the item on the order (per cw-products).\nThanks \u2014 I pulled up order #880 to check its fulfillment status and confirm the item on the order (source: cw-orders).\n\nWhat I found\n- Order #: 880 (store: Harbor Knits, store_id: 16) \u2014 data source: cw-orders\n- Item on the order: Modern Rain Shell (product_id 610) \u2014 matched in your catalog at $67.25 (I also found another Modern Rain Shell variant: product_id 612 at $130.25) \u2014 product lookup source: cw-catalog\n- Quantity: 1\n- Order placed: 2026-06-30\n- Shipped: 2026-07-01\n- Delivered: not yet (delivered_at: none)\n- Current status: shipped / in transit (source: cw-orders)\n- Order total: $67.25\n- Refund eligibility: no \u2014 refund_eligible = false (per cw-returns)\n\nWhat this means and next steps\n- The order has already shipped and the system marks it as not eligible for a standard refund (cw-returns). I can\u2019t issue a refund automatically for this order unless an exception is approved.\n- If you want me to request an exception or escalate this for manual review, I can open a human support ticket and share the ticket id with you.\n- If you want tracking details, help contacting the buyer, or to check related orders, tell me which and I\u2019ll proceed.\n\nWhich would you like me to do next: open a support ticket to review refund/delivery, try to locate/add tracking, or something else?",
+          "judge_reasons": {
+            "unnecessary_messages_or_details": "{\"critique\": \"The latest user's intent was to inquire about the fulfillment/shipping status and refund eligibility of order #880. The final reply provides detailed information about the order's shipping status, refund eligibility, and product details. The clause 'I can\u2019t issue a refund automatically for this order unless an exception is approved' serves to explain the refund eligibility decision, which is relevant to the user's inquiry about refund eligibility. The next steps offered, such as opening a support ticket or providing tracking details, directly address the user's potential follow-up actions. Therefore, all parts of the final reply contribute to answering the user's request and advancing the conversation. There are no unnecessary details or repeated decisions that detract from the response.\", \"result\": \"Pass\"}"
+          },
+          "passed": true
+        }
+      ],
+      "runs": 1
+    },
+    {
+      "case_id": "e-012",
+      "expected_write": false,
+      "failure_modes": [],
+      "latencies_seconds": [
+        23.5489
+      ],
+      "pass_rate": 1.0,
+      "passes": 1,
+      "run_details": [
+        {
+          "error": null,
+          "failure_modes": [],
+          "final_reply": "I'll search the product catalog for \"Woven Watering Can\" sold by the Petal & Stem store and filter by prices at or below $233.75 to see if any matching listing is under that amount.\nYes \u2014 I found a listing for the Woven Watering Can from Petal & Stem priced at $228.75 (USD), which is $5.00 less than $233.75.\n\nDetails:\n- Product: Woven Watering Can\n- Store: Petal & Stem\n- Price: $228.75 (USD)\n- Product ID: 88\n\nNote: Prices can change and don't include tax or shipping. Would you like me to check current availability, add it to your cart, or look for other options under $233.75?",
+          "judge_reasons": {},
+          "passed": true
+        }
+      ],
+      "runs": 1
+    }
+  ],
+  "cost_per_100_conversations_usd": 0.68029,
+  "cost_usd": 0.027212,
+  "created_at": "2026-11-28T18:33:11.744757+00:00",
+  "evaluated_case_runs": 4,
+  "git_commit": "cb90ccd46e62b2b3ccff6e543a3aaafaf65f6492",
+  "input_tokens": 16768,
+  "median_latency_seconds": 31.8089,
+  "model": "gpt-5-mini",
+  "output_tokens": 12921,
+  "price_date": "2026-11-27",
+  "prompt_sha256_12": "27e60785c7d0",
+  "schema_version": 1,
+  "score": 1.0,
+  "split": "test",
+  "test_plan_sha256": "d98ba9bc5bfad99f1cc3de5544afda488e4800d1fe46291bbd153f7dd56ff672",
+  "write_pass_5": null
+}
