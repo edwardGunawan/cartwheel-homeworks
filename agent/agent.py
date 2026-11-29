@@ -538,7 +538,8 @@ def build_agent(
     def instructions_for_turn(
         run_context: RunContextWrapper[AuthContext], _agent: Agent[AuthContext]
     ) -> str:
-        instructions = render_system_prompt(run_context.context, prompt_template)
+        session_ctx = run_context.context if run_context.context is not None else ctx
+        instructions = render_system_prompt(session_ctx, prompt_template)
         for item in reversed(run_context.turn_input):
             if isinstance(item, dict) and item.get("role") == "user":
                 message = item.get("content")
