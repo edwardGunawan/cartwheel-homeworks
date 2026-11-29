@@ -1,0 +1,12 @@
+{
+  "completed_at": "2026-11-28T18:33:57.049127+00:00",
+  "completed_configurations": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "frontier_csv": "/Users/edwardhuang/Workpsace/Evals/cartwheel-homeworks/optimize/results/frontier.csv",
+  "plan_sha256": "d98ba9bc5bfad99f1cc3de5544afda488e4800d1fe46291bbd153f7dd56ff672",
+  "started_at": "2026-11-28T18:30:04.564666+00:00"
+}
