@@ -128,6 +128,10 @@ def search_products(
         store_id = None
         if store is not None:
             matched_store = db.get_store_by_name(conn, store)
+            if matched_store is None and "-" in store:
+                # Accept a hyphenated store name when it differs from the stored slug.
+                name = store.lower().replace("-and-", " & ").replace("-", " ")
+                matched_store = db.get_store_by_name(conn, name)
             if matched_store is None:
                 return {
                     "ok": False,
